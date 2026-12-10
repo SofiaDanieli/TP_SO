@@ -13,7 +13,16 @@ services:
       - mongo_data:/data/db
     networks:
       - tp_red
-
+  webapp:
+    build: ./web
+    container_name: web_libreria
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - mongodb
+    networks:
+      - tp_red
 volumes:
   mongo_data:
 
