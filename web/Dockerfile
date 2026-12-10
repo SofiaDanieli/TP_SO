@@ -18,4 +18,6 @@ COPY apache-flask.conf /etc/apache2/sites-available/apache-flask.conf
 RUN a2dissite 000-default.conf && a2ensite apache-flask.conf && a2enmod wsgi
 
 EXPOSE 80
-CMD ["apache2ctl", "-D", "FOREGROUND"]
+CMD ["bash", "-c", "source /etc/apache2/envvars && exec apache2 -D FOREGROUND"]
+
+  
