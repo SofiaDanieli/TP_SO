@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Libro</title>
+</head>
+<body>
+    <h1>Editar Libro</h1>
+
+    {% if error %}
+        <p style="color: red;"><strong>{{ error }}</strong></p>
+    {% endif %}
+
+    <form method="POST">
+        <p>
+            <label>Código (ej: A1234):</label><br>
+            <input type="text" name="codigo" value="{{ libro.codigo or '' }}" required>
+        </p>
+        <p>
+            <label>Titulo:</label><br>
+            <input type="text" name="titulo" value="{{ libro.titulo or '' }}" required>
+        </p>
+        <p>
+            <label>Autor:</label><br>
+            <input type="text" name="autor" value="{{ libro.autor or '' }}" required>
+        </p>
+        <p>
+            <label>Año:</label><br>
+            <input type="number" name="anio" value="{{ libro.anio or '' }}" required>
+        </p>
+        <p>
+            <label>Genero:</label><br>
+            <input type="text" name="genero" value="{{ libro.genero or '' }}" required>
+        </p>
+        <p>
+            <label>Resumen:</label><br>
+            <textarea name="resumen" rows="4" cols="40">{{ libro.resumen or '' }}</textarea>
+        </p>
+
+        <button type="submit">Guardar Cambios</button>
+        <a href="/">Cancelar</a>
+    </form>
+</body>
+</html>

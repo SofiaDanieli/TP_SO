@@ -14,6 +14,7 @@ COPY requirements.txt .
 RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
 
 COPY app.py app.wsgi .
+COPY templates ./templates
 COPY apache-flask.conf /etc/apache2/sites-available/apache-flask.conf
 RUN a2dissite 000-default.conf && a2ensite apache-flask.conf && a2enmod wsgi
 
