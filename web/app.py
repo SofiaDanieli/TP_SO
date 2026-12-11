@@ -20,9 +20,6 @@ db = client[mongo_db]
 libros_col = db["libros"]
 libros_col.create_index("codigo", unique=True)
 
-@app.route("/inicio")
-def hola_mundo():
-    return "hola mundo"
 
 @app.route("/ping")
 def probar_db():

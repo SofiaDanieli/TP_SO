@@ -30,7 +30,9 @@
                     <td>{{ libro.genero }}</td>
                     <td>{{ libro.resumen }}</td>
                     <td>
-                        <a href="/editar/{{ libro._id }}">Editar</a>
+                        <form action="/editar/{{ libro._id }}" method="GET" style="display:inline;">
+                            <button type="submit">Editar</button>
+                        </form>
                         <form action="/eliminar/{{ libro._id }}" method="POST" style="display:inline;"
                                 onsubmit="return confirm('¿Seguro que querés eliminar este libro?');">
                             <button type="submit">Eliminar</button>
