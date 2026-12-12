@@ -1,6 +1,6 @@
 # Gestion de libros
 
-Este es un sistema para el almacenamiento de libros, por titulo, genero, autor, año, resumen y un código único de identificacion. 
+Este es un sistema para el almacenamiento de libros, por titulo, genero, autor, editorial, año, cantidad de páginas, ISBN, costo en USD, resumen y un código único de identificacion ID. 
 Se puede crear, editar, eliminar y listar los libros.
 
 ## Tecnologías utilizadas

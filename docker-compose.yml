@@ -13,6 +13,11 @@ services:
       - mongo_data:/data/db
     networks:
       - tp_red
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5 
   webapp:
     build: ./web
     container_name: web_libreria
@@ -20,7 +25,8 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      - mongodb
+      mongodb:
+        condition: service_healthy
     networks:
       - tp_red
     environment:

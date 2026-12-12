@@ -13,8 +13,8 @@
 
     <form method="POST">
         <p>
-            <label>Código (ej: A1234):</label><br>
-            <input type="text" name="codigo" value="{{ libro.codigo or '' }}" required>
+            <label>ID (ej: A1234):</label><br>
+            <input type="text" name="id" value="{{ libro.id or '' }}" required>
         </p>
         <p>
             <label>Titulo:</label><br>
@@ -25,12 +25,28 @@
             <input type="text" name="autor" value="{{ libro.autor or '' }}" required>
         </p>
         <p>
+            <label>Editorial:</label><br>
+            <input type="text" name="editorial" value="{{ libro.editorial or '' }}" required>
+        </p>
+        <p>
             <label>Año:</label><br>
             <input type="number" name="anio" value="{{ libro.anio or '' }}" required>
         </p>
         <p>
             <label>Genero:</label><br>
             <input type="text" name="genero" value="{{ libro.genero or '' }}" required>
+        </p>
+        <p>
+            <label>Cantidad de Páginas:</label><br>
+            <input type="number" name="cantidad_paginas" value="{{ libro.cantidad_paginas or '' }}" required>
+        </p>
+        <p>
+            <label>ISBN:</label><br>
+            <input type="text" name="isbn" value="{{ libro.isbn or '' }}" required>
+        </p>
+        <p>
+            <label>Costo (USD):</label><br>
+            <input type="number" name="costo_usd" value="{{ libro.costo_usd or '' }}" required>
         </p>
         <p>
             <label>Resumen:</label><br>

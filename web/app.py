@@ -18,7 +18,7 @@ mongo_uri = f"mongodb://{mongo_user}:{mongo_pass}@{mongo_host}:{mongo_port}/?aut
 client = MongoClient(mongo_uri, serverSelectionTimeoutMS=5000)
 db = client[mongo_db]
 libros_col = db["libros"]
-libros_col.create_index("codigo", unique=True)
+libros_col.create_index("id", unique=True)
 
 
 @app.route("/ping")
@@ -39,21 +39,25 @@ def listar_libros():
 def crear_libro():
     if request.method == "POST":
         libro = {
-            "codigo": request.form.get("codigo", "").strip(),
+            "id": request.form.get("id", "").strip(),
             "titulo": request.form.get("titulo", "").strip(),
             "autor": request.form.get("autor", "").strip(),
+            "editorial": request.form.get("editorial", "").strip(),
             "anio": request.form.get("anio", "").strip(),
             "genero": request.form.get("genero", "").strip(),
+            "cantidad_paginas": request.form.get("cantidad_paginas", "").strip(),
+            "isbn": request.form.get("isbn", "").strip(),
+            "costo_usd": request.form.get("costo_usd", "").strip(),
             "resumen": request.form.get("resumen", "").strip(),
         }
-        if not libro["codigo"] or not libro["titulo"]:
-            return render_template("crear.html", error="Código y Título son obligatorios.", libro=libro)
-        if libros_col.find_one({"codigo": libro["codigo"]}):
-            return render_template("crear.html", error="Ya existe un libro con ese Código.", libro=libro)
+        if not libro["id"] or not libro["titulo"]:
+            return render_template("crear.html", error="ID y Título son obligatorios.", libro=libro)
+        if libros_col.find_one({"id": libro["id"]}):
+            return render_template("crear.html", error="Ya existe un libro con ese ID.", libro=libro)
         try:
             libros_col.insert_one(libro)
         except DuplicateKeyError:
-            return render_template("crear.html", error="Ya existe un libro con ese Código.", libro=libro)
+            return render_template("crear.html", error="Ya existe un libro con ese ID.", libro=libro)
         return redirect(url_for("listar_libros"))
     return render_template("crear.html", error=None, libro={})
 
@@ -66,19 +70,23 @@ def editar_libro(id):
 
     if request.method == "POST":
         datos = {
-            "codigo": request.form.get("codigo", "").strip(),
+            "id": request.form.get("id", "").strip(),
             "titulo": request.form.get("titulo", "").strip(),
             "autor": request.form.get("autor", "").strip(),
+            "editorial": request.form.get("editorial", "").strip(),
             "anio": request.form.get("anio", "").strip(),
             "genero": request.form.get("genero", "").strip(),
+            "cantidad_paginas": request.form.get("cantidad_paginas", "").strip(),
+            "isbn": request.form.get("isbn", "").strip(),
+            "costo_usd": request.form.get("costo_usd", "").strip(),
             "resumen": request.form.get("resumen", "").strip(),
         }
-        if not datos["codigo"] or not datos["titulo"]:
-            return render_template("editar.html", error="Código y Título son obligatorios.", libro=datos)
+        if not datos["id"] or not datos["titulo"]:
+            return render_template("editar.html", error="ID y Título son obligatorios.", libro=datos)
 
         # Verificar que ningún OTRO libro tenga ese mismo código
-        if libros_col.find_one({"codigo": datos["codigo"], "_id": {"$ne": ObjectId(id)}}):
-            return render_template("editar.html", error="Ya existe otro libro con ese Código.", libro=datos)
+        if libros_col.find_one({"id": datos["id"], "_id": {"$ne": ObjectId(id)}}):
+            return render_template("editar.html", error="Ya existe otro libro con ese ID.", libro=datos)
 
         try:
             libros_col.update_one({"_id": ObjectId(id)}, {"$set": datos})

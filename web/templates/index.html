@@ -11,11 +11,15 @@
         <table border="1" cellpadding="6">
             <thead>
                 <tr>
-                    <th>Código</th>
+                    <th>Id</th>
                     <th>Título</th>
                     <th>Autor</th>
+                    <th>Editorial</th>
                     <th>Año</th>
                     <th>Genero</th>
+                    <th>Cantidad de Páginas</th>
+                    <th>ISBN</th>
+                    <th>Costo (USD)</th>
                     <th>Resumen</th>
                     <th>Acciones</th>
                 </tr>
@@ -23,11 +27,15 @@
             <tbody>
                 {% for libro in libros %}
                 <tr>
-                    <td>{{ libro.codigo }}</td>
+                    <td>{{ libro.id }}</td>
                     <td>{{ libro.titulo }}</td>
                     <td>{{ libro.autor }}</td>
+                    <td>{{ libro.editorial }}</td>
                     <td>{{ libro.anio }}</td>
                     <td>{{ libro.genero }}</td>
+                    <td>{{ libro.cantidad_paginas}}</td>
+                    <td>{{ libro.isbn }}</td>
+                    <td>{{ libro.costo_usd }}</td>
                     <td>{{ libro.resumen }}</td>
                     <td>
                         <form action="/editar/{{ libro._id }}" method="GET" style="display:inline;">
